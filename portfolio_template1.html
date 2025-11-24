@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeoBrutalist Portfolio Template</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend+Mega:wght@100..900&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+
+    <!-- Lenis Smooth Scroll -->
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+
+    <!-- GSAP for animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        neo: {
+                            yellow: '#FFF500',
+                            pink: '#FF5C8D',
+                            blue: '#5C95FF',
+                            green: '#00FF94',
+                            purple: '#B388FF',
+                            black: '#0F0F0F',
+                            white: '#FFFFFF',
+                            bg: '#F0F0F0'
+                        }
+                    },
+                    fontFamily: {
+                        display: ['"Lexend Mega"', 'sans-serif'],
+                        body: ['"Space Mono"', 'monospace'],
+                        accent: ['"Syne"', 'sans-serif']
+                    },
+                    boxShadow: {
+                        'neo': '6px 6px 0px 0px #000000',
+                        'neo-lg': '10px 10px 0px 0px #000000',
+                        'neo-sm': '3px 3px 0px 0px #000000',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-image: radial-gradient(#000 1px, transparent 1px);
+            background-size: 40px 40px;
+            background-color: #f3f4f6;
+            cursor: none; /* Custom cursor logic */
+        }
+
+        /* Custom Cursor */
+        .cursor-dot,
+        .cursor-outline {
+            position: fixed;
+            top: 0;
+            left: 0;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            z-index: 9999;
+            pointer-events: none;
+        }
+
+        .cursor-dot {
+            width: 8px;
+            height: 8px;
+            background-color: black;
+        }
+
+        .cursor-outline {
+            width: 40px;
+            height: 40px;
+            border: 2px solid black;
+            transition: width 0.2s, height 0.2s, background-color 0.2s;
+        }
+
+        /* Marquee Animation */
+        .marquee-container {
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 20s linear infinite;
+        }
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Reveal Animation Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px) rotate(2deg);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0) rotate(0deg);
+        }
+
+        /* Hover effects specific */
+        .neo-card:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 12px 12px 0px 0px #000000;
+        }
+        .neo-card:active {
+            transform: translate(4px, 4px);
+            box-shadow: 2px 2px 0px 0px #000000;
+        }
+        
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 15px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #fff;
+            border-left: 3px solid black;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #000;
+            border: 2px solid #fff;
+        }
+    </style>
+</head>
+<body class="text-neo-black overflow-x-hidden antialiased selection:bg-neo-pink selection:text-white">
+
+    <!--
+        NeoBrutalist Portfolio Template
+        HOW TO USE:
+        1. Duplicate this file or rename it for your project.
+        2. Replace the ALL CAPS placeholders (name, roles, numbers) with your own details.
+        3. Duplicate any card component to add more experiences, projects, stats, or volunteer entries.
+        4. Keep the existing utility classes or swap colors using the custom Tailwind palette declared above.
+    -->
+
+    <!-- Custom Cursor Elements -->
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 p-4 flex justify-between items-center pointer-events-none mix-blend-difference text-white">
+    <div class="font-display font-bold text-xl pointer-events-auto">NB.</div>
+        <div class="flex gap-4 pointer-events-auto">
+            <a href="#work" class="font-body hover:underline decoration-4 underline-offset-4 decoration-neo-green">WORK</a>
+            <a href="#skills" class="font-body hover:underline decoration-4 underline-offset-4 decoration-neo-yellow">SKILLS</a>
+            <a href="#contact" class="font-body hover:underline decoration-4 underline-offset-4 decoration-neo-blue">CONTACT</a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="min-h-screen flex flex-col justify-center items-center relative px-4 pt-20">
+        <!-- Floating decorative elements -->
+        <div class="absolute top-20 left-10 w-16 h-16 bg-neo-yellow border-4 border-black shadow-neo animate-bounce hidden md:block"></div>
+        <div class="absolute bottom-20 right-10 w-24 h-24 rounded-full bg-neo-blue border-4 border-black shadow-neo hidden md:block"></div>
+        
+        <div class="text-center relative z-10">
+            <div class="inline-block bg-black text-white px-4 py-2 font-body font-bold mb-4 border-2 border-neo-green transform -rotate-2">
+                REMOTE-FIRST • PRODUCT & ENGINEERING
+            </div>
+            <h1 class="font-display font-black text-6xl md:text-9xl tracking-tighter leading-none mb-4">
+                YOUR NAME<br>GOES HERE
+            </h1>
+            <p class="font-body text-lg md:text-2xl font-bold mb-6 max-w-3xl mx-auto">
+                Multidisciplinary builder crafting resilient platforms, thoughtful interfaces, and community-centered experiences.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4 font-body text-lg md:text-xl font-bold">
+                <span class="bg-neo-pink px-6 py-3 border-4 border-black shadow-neo hover:-translate-y-1 transition-transform cursor-none">SOFTWARE ENGINEER</span>
+                <span class="bg-white px-6 py-3 border-4 border-black shadow-neo hover:-translate-y-1 transition-transform cursor-none">CREATIVE TECHNOLOGIST</span>
+                <span class="bg-neo-green px-6 py-3 border-4 border-black shadow-neo hover:-translate-y-1 transition-transform cursor-none">PRODUCT STRATEGIST</span>
+            </div>
+        </div>
+
+        <!-- Marquee -->
+        <div class="absolute bottom-10 w-full border-y-4 border-black bg-neo-yellow py-3 rotate-1 scale-105">
+            <div class="marquee-container font-display font-bold text-2xl">
+                <div class="marquee-content">
+                    REMOTE TEAMS • PLATFORM THINKING • API DESIGN • SYSTEMS • CLOUD NATIVE • RAPID PROTOTYPING • COMMUNITY BUILDING • STORYTELLING • REMOTE TEAMS • PLATFORM THINKING • API DESIGN • SYSTEMS • CLOUD NATIVE • RAPID PROTOTYPING • COMMUNITY BUILDING • STORYTELLING •
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- EXPERIENCE SECTION -->
+    <section id="work" class="py-20 px-4 md:px-12 max-w-7xl mx-auto">
+        <h2 class="font-display text-5xl md:text-7xl mb-16 stroke-text border-b-8 border-black pb-4">EXPERIENCE_LOG</h2>
+
+        <div class="grid grid-cols-1 gap-12">
+            
+            <!-- Job 1 -->
+            <div class="reveal neo-card group relative bg-white border-4 border-black shadow-neo-lg p-8 transition-all duration-200">
+                <div class="absolute -top-6 -right-6 bg-neo-pink border-4 border-black p-3 font-bold font-body shadow-neo-sm rotate-3 z-10">
+                    Jan 2024 - Present
+                </div>
+                <div class="flex flex-col md:flex-row justify-between items-start mb-6 border-b-4 border-black pb-4">
+                    <div>
+                        <h3 class="font-display text-3xl md:text-5xl">COMPANY ALPHA</h3>
+                        <p class="font-body text-xl text-gray-600 font-bold">Senior Software Engineer | Remote</p>
+                    </div>
+                    <div class="mt-4 md:mt-0">
+                        <span class="inline-block bg-neo-yellow border-2 border-black px-2 py-1 font-bold font-body text-sm">PLATFORM</span>
+                        <span class="inline-block bg-neo-yellow border-2 border-black px-2 py-1 font-bold font-body text-sm">PYTHON</span>
+                    </div>
+                </div>
+                <ul class="list-disc list-outside pl-5 space-y-2 font-body text-lg">
+                    <li>Led a distributed squad shipping a cross-platform control center powering 5M+ weekly sessions.</li>
+                    <li>Scaled observability pipelines with event-driven tooling, cutting incident triage time by 40%.</li>
+                    <li>Partnered with design & research to turn qualitative feedback into roadmap-ready experiments.</li>
+                </ul>
+            </div>
+
+            <!-- Job 2 -->
+            <div class="reveal neo-card group relative bg-neo-bg border-4 border-black shadow-neo-lg p-8 transition-all duration-200 md:ml-12">
+                <div class="absolute -top-6 -left-4 bg-neo-blue border-4 border-black p-3 font-bold font-body shadow-neo-sm -rotate-2 z-10 text-white">
+                    May 2023 - Dec 2023
+                </div>
+                <div class="flex flex-col md:flex-row justify-between items-start mb-6 border-b-4 border-black pb-4">
+                    <div>
+                        <h3 class="font-display text-3xl md:text-5xl">STUDIO BETA</h3>
+                        <p class="font-body text-xl text-gray-600 font-bold">Product Engineer | Hybrid</p>
+                    </div>
+                    <div class="mt-4 md:mt-0">
+                        <span class="inline-block bg-white border-2 border-black px-2 py-1 font-bold font-body text-sm">REACT</span>
+                        <span class="inline-block bg-white border-2 border-black px-2 py-1 font-bold font-body text-sm">AWS</span>
+                    </div>
+                </div>
+                <ul class="list-disc list-outside pl-5 space-y-2 font-body text-lg">
+                    <li>Launched a client insights dashboard with live experimentation toggles and role-based access.</li>
+                    <li>Codified alerting SLAs and playbooks, reducing noisy notifications by 60%.</li>
+                    <li>Mentored junior builders on component-driven architecture and accessibility-first workflows.</li>
+                </ul>
+            </div>
+
+            <!-- Job 3 -->
+            <div class="reveal neo-card group relative bg-white border-4 border-black shadow-neo-lg p-8 transition-all duration-200">
+                <div class="absolute -top-6 -right-6 bg-neo-green border-4 border-black p-3 font-bold font-body shadow-neo-sm rotate-1 z-10">
+                    Aug 2022 - Apr 2023
+                </div>
+                <div class="flex flex-col md:flex-row justify-between items-start mb-6 border-b-4 border-black pb-4">
+                    <div>
+                        <h3 class="font-display text-3xl md:text-5xl">FREELANCE COLLECTIVE</h3>
+                        <p class="font-body text-xl text-gray-600 font-bold">Lead Systems Consultant | Global</p>
+                    </div>
+                </div>
+                <ul class="list-disc list-outside pl-5 space-y-2 font-body text-lg">
+                    <li>Architected internal tooling for high-growth startups covering billing, auth, and audit trails.</li>
+                    <li>Delivered workshops on API governance and sustainable engineering habits for cross-functional teams.</li>
+                </ul>
+            </div>
+
+             <!-- Job 4 -->
+             <div class="reveal neo-card group relative bg-neo-purple border-4 border-black shadow-neo-lg p-8 transition-all duration-200 md:mr-12">
+                <div class="absolute -top-6 -left-4 bg-white border-4 border-black p-3 font-bold font-body shadow-neo-sm -rotate-2 z-10">
+                    Jan 2022 - Jul 2022
+                </div>
+                <div class="flex flex-col md:flex-row justify-between items-start mb-6 border-b-4 border-black pb-4">
+                    <div>
+                        <h3 class="font-display text-3xl md:text-5xl">CIVIC LAB</h3>
+                        <p class="font-body text-xl text-gray-800 font-bold">Software Fellow | On-site</p>
+                    </div>
+                </div>
+                <ul class="list-disc list-outside pl-5 space-y-2 font-body text-lg">
+                    <li>Implemented open-data publishing pipelines for city programs with reproducible notebooks.</li>
+                    <li>Containerized ETL workloads so volunteers could deploy repeatable infrastructure in minutes.</li>
+                </ul>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- PROJECTS & STATS GRID -->
+    <section class="bg-black text-white py-20 px-4 border-y-8 border-neo-green">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="font-display text-5xl md:text-7xl mb-12 text-neo-green">PROJECTS_&_STATS</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Project 1 -->
+                <div class="reveal bg-white text-black p-6 border-4 border-neo-pink shadow-[8px_8px_0px_0px_#f472b6] hover:shadow-none hover:translate-x-2 hover:translate-y-2 transition-all">
+                    <h3 class="font-display text-2xl mb-2">ATLAS DESIGN SYSTEM</h3>
+                    <p class="font-body text-sm mb-4 bg-gray-200 inline-block px-2">Design System • React • Figma</p>
+                    <p class="font-body mb-4">Unified product surfaces across marketing & product, enabling 30+ squads to ship consistent UI in weeks instead of months.</p>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="reveal bg-white text-black p-6 border-4 border-neo-blue shadow-[8px_8px_0px_0px_#60a5fa] hover:shadow-none hover:translate-x-2 hover:translate-y-2 transition-all">
+                    <h3 class="font-display text-2xl mb-2">ORBITAL PLAYBOOK</h3>
+                    <p class="font-body text-sm mb-4 bg-gray-200 inline-block px-2">Mobile • Kotlin • AI</p>
+                    <p class="font-body mb-4">Shipped a habit companion that blends journaling with generative insights; 4.8★ rating and 12-week retention above industry benchmarks.</p>
+                </div>
+
+                <!-- Stat Card -->
+                <div class="reveal bg-neo-yellow text-black p-6 border-4 border-white shadow-[8px_8px_0px_0px_#ffffff] flex flex-col justify-center items-center text-center">
+                    <h3 class="font-display text-xl mb-2">CLIENT PROJECTS</h3>
+                    <div class="font-display text-6xl mb-2">24</div>
+                    <p class="font-body font-bold uppercase">Shipped since 2018</p>
+                    <p class="font-body text-xs mt-2">SaaS • Fintech • Civic Tech</p>
+                </div>
+
+                 <!-- Stat Card 2 -->
+                 <div class="reveal bg-neo-green text-black p-6 border-4 border-white shadow-[8px_8px_0px_0px_#ffffff] flex flex-col justify-center items-center text-center">
+                    <h3 class="font-display text-xl mb-2">COMMUNITY HOURS</h3>
+                    <div class="font-display text-6xl mb-2">120+</div>
+                    <p class="font-body font-bold uppercase">Builders mentored yearly</p>
+                    <p class="font-body text-xs mt-2">Workshops • Office hours • Cohorts</p>
+                </div>
+
+                <!-- Volunteer -->
+                <div class="reveal col-span-1 md:col-span-2 lg:col-span-1 bg-neo-purple text-black p-6 border-4 border-white shadow-[8px_8px_0px_0px_#ffffff]">
+                    <h3 class="font-display text-2xl mb-4 border-b-2 border-black inline-block">VOLUNTEERING</h3>
+                    <div class="space-y-4 font-body">
+                        <div>
+                            <strong class="block text-lg">Open Source Fridays</strong>
+                            <span class="text-sm">Facilitated contributor onboarding, co-authored documentation, and stewarded inclusive reviewer guidelines.</span>
+                        </div>
+                        <div>
+                            <strong class="block text-lg">Neighborhood Lab</strong>
+                            <span class="text-sm">Organized civic hack nights, blood donation drives, and zero-waste cleanups with 150+ volunteers.</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section id="skills" class="py-20 px-4 max-w-7xl mx-auto relative overflow-hidden">
+        <h2 class="font-display text-center text-5xl md:text-8xl mb-16">TECH_ARSENAL</h2>
+        
+        <div class="flex flex-wrap justify-center gap-4">
+            <!-- Generating skill tags via JS would be cleaner, but hardcoding for the brutalist look -->
+            <div class="reveal skill-tag bg-white border-4 border-black px-6 py-3 font-display text-xl shadow-neo hover:bg-neo-pink transition-colors cursor-help">C++</div>
+            <div class="reveal skill-tag bg-white border-4 border-black px-6 py-3 font-display text-xl shadow-neo hover:bg-neo-blue transition-colors cursor-help">RUST</div>
+            <div class="reveal skill-tag bg-white border-4 border-black px-6 py-3 font-display text-xl shadow-neo hover:bg-neo-yellow transition-colors cursor-help">GOLANG</div>
+            <div class="reveal skill-tag bg-white border-4 border-black px-6 py-3 font-display text-xl shadow-neo hover:bg-neo-green transition-colors cursor-help">JAVA</div>
+            <div class="reveal skill-tag bg-white border-4 border-black px-6 py-3 font-display text-xl shadow-neo hover:bg-neo-purple transition-colors cursor-help">KOTLIN</div>
+            <div class="reveal skill-tag bg-white border-4 border-black px-6 py-3 font-display text-xl shadow-neo hover:bg-neo-pink transition-colors cursor-help">PYTHON</div>
+            <div class="reveal skill-tag bg-white border-4 border-black px-6 py-3 font-display text-xl shadow-neo hover:bg-neo-blue transition-colors cursor-help">SQL</div>
+            <div class="reveal skill-tag bg-white border-4 border-black px-6 py-3 font-display text-xl shadow-neo hover:bg-neo-yellow transition-colors cursor-help">DOCKER</div>
+            <div class="reveal skill-tag bg-white border-4 border-black px-6 py-3 font-display text-xl shadow-neo hover:bg-neo-green transition-colors cursor-help">AWS</div>
+            <div class="reveal skill-tag bg-white border-4 border-black px-6 py-3 font-display text-xl shadow-neo hover:bg-neo-purple transition-colors cursor-help">WINUI</div>
+            <div class="reveal skill-tag bg-white border-4 border-black px-6 py-3 font-display text-xl shadow-neo hover:bg-neo-pink transition-colors cursor-help">ANDROID</div>
+            <div class="reveal skill-tag bg-white border-4 border-black px-6 py-3 font-display text-xl shadow-neo hover:bg-neo-blue transition-colors cursor-help">GIT</div>
+            <div class="reveal skill-tag bg-white border-4 border-black px-6 py-3 font-display text-xl shadow-neo hover:bg-neo-yellow transition-colors cursor-help">BASH</div>
+        </div>
+
+        <!-- Decorative BG elements -->
+        <div class="absolute top-0 left-0 w-full h-full -z-10 opacity-10 pointer-events-none flex flex-wrap">
+            <div class="w-1/4 h-32 border border-black"></div>
+            <div class="w-1/4 h-32 border border-black bg-black"></div>
+            <div class="w-1/4 h-32 border border-black"></div>
+            <div class="w-1/4 h-32 border border-black"></div>
+        </div>
+    </section>
+
+    <!-- CONTACT FOOTER -->
+    <footer id="contact" class="bg-neo-blue border-t-8 border-black py-20 px-4 relative">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="font-display text-5xl md:text-6xl mb-8 text-white text-shadow-black">READY TO COLLABORATE?</h2>
+            
+            <div class="bg-white border-4 border-black p-8 shadow-[15px_15px_0px_0px_#000000] rotate-1 inline-block max-w-full">
+                <a href="mailto:hello@youremail.com" class="block font-body text-xl md:text-3xl font-bold hover:text-neo-pink transition-colors break-all">
+                    hello@youremail.com
+                </a>
+                <div class="w-full h-1 bg-black my-4"></div>
+                <div class="flex justify-center gap-6 text-2xl">
+                    <a href="https://linkedin.com/in/your-handle" target="_blank" rel="noreferrer" class="hover:scale-125 transition-transform">LinkedIn</a>
+                    <a href="https://github.com/your-handle" target="_blank" rel="noreferrer" class="hover:scale-125 transition-transform">GitHub</a>
+                    <span class="text-gray-500 cursor-default">Based in Anywhere, Earth</span>
+                </div>
+                <div class="mt-4 font-body text-lg font-bold">
+                    📞 +1 (555) 123-4567
+                </div>
+            </div>
+
+            <div class="mt-12 font-body font-bold text-black">
+                &copy; 2025 YOUR NAME OR STUDIO. BUILT DIFFERENT.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Initialize Lenis (Smooth Scroll)
+        const lenis = new Lenis({
+            duration: 1.2,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            direction: 'vertical',
+            gestureDirection: 'vertical',
+            smooth: true,
+            mouseMultiplier: 1,
+            smoothTouch: false,
+            touchMultiplier: 2,
+        });
+
+        function raf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+
+        // Custom Cursor Logic
+        const cursorDot = document.querySelector('.cursor-dot');
+        const cursorOutline = document.querySelector('.cursor-outline');
+
+        window.addEventListener("mousemove", function (e) {
+            const posX = e.clientX;
+            const posY = e.clientY;
+
+            cursorDot.style.left = `${posX}px`;
+            cursorDot.style.top = `${posY}px`;
+
+            cursorOutline.animate({
+                left: `${posX}px`,
+                top: `${posY}px`
+            }, { duration: 500, fill: "forwards" });
+        });
+
+        // Add hover states for cursor
+        document.querySelectorAll('a, button, .skill-tag, .neo-card').forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                cursorOutline.style.width = '60px';
+                cursorOutline.style.height = '60px';
+                cursorOutline.style.backgroundColor = 'rgba(255, 255, 0, 0.5)';
+                cursorOutline.style.mixBlendMode = 'difference';
+            });
+            el.addEventListener('mouseleave', () => {
+                cursorOutline.style.width = '40px';
+                cursorOutline.style.height = '40px';
+                cursorOutline.style.backgroundColor = 'transparent';
+                cursorOutline.style.mixBlendMode = 'normal';
+            });
+        });
+
+        // Intersection Observer for Reveal Animations
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach((el) => {
+            observer.observe(el);
+        });
+
+        // GSAP Intro Animation
+        gsap.from("header h1", {
+            y: 100,
+            opacity: 0,
+            duration: 1,
+            delay: 0.2,
+            ease: "power4.out"
+        });
+        
+        gsap.from(".marquee-container", {
+            y: 50,
+            opacity: 0,
+            duration: 1,
+            delay: 0.8,
+            ease: "power4.out"
+        });
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeoBrutalist Portfolio Template</title>
+    
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend+Mega:wght@400;700;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+    <!-- Custom Tailwind Config for Neo-Brutalist Colors/Shadows -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'display': ['"Lexend Mega"', 'sans-serif'],
+                        'mono': ['"Space Mono"', 'monospace'],
+                    },
+                    colors: {
+                        'neo-white': '#fffbf0',
+                        'neo-black': '#0d0d0d',
+                        'neo-yellow': '#ffdc00',
+                        'neo-pink': '#ff00ff',
+                        'neo-blue': '#00f0ff',
+                        'neo-green': '#00ff41',
+                        'neo-purple': '#b537f2',
+                        'neo-orange': '#ff5e00'
+                    },
+                    boxShadow: {
+                        'hard': '8px 8px 0px 0px #0d0d0d',
+                        'hard-sm': '4px 4px 0px 0px #0d0d0d',
+                        'hard-reverse': '-8px 8px 0px 0px #0d0d0d',
+                    },
+                    animation: {
+                        'marquee': 'marquee 15s linear infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        marquee: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-100%)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Cursor */
+        body {
+            cursor: none;
+            background-color: #fffbf0;
+            overflow-x: hidden;
+        }
+        .cursor-dot,
+        .cursor-outline {
+            position: fixed;
+            top: 0;
+            left: 0;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            z-index: 9999;
+            pointer-events: none;
+        }
+        .cursor-dot {
+            width: 8px;
+            height: 8px;
+            background-color: black;
+        }
+        .cursor-outline {
+            width: 40px;
+            height: 40px;
+            border: 2px solid black;
+            transition: width 0.2s, height 0.2s, background-color 0.2s;
+        }
+        
+        /* Scroll Reveal Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px) skewY(2deg);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0) skewY(0deg);
+        }
+
+        /* Selection Style */
+        ::selection {
+            background: #0d0d0d;
+            color: #fffbf0;
+        }
+
+        /* Hide Scrollbar for aesthetics but keep function */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #fffbf0;
+            border-left: 4px solid black;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #ff00ff;
+            border: 4px solid black;
+        }
+    </style>
+</head>
+<body class="text-neo-black font-mono">
+
+    <!--
+        NeoBrutalist Portfolio Template v2
+        HOW TO CUSTOMIZE:
+        • Replace the ALL CAPS placeholders (name, location, stats, project titles) with your own info.
+        • Duplicate timeline entries, project cards, or skill badges to add more content—utility classes keep spacing consistent.
+        • Swap palette accents by using the Tailwind tokens defined in the head (bg-neo-*, text-neo-*).
+        • Update the contact block with working links and phone/email before publishing.
+    -->
+
+    <!-- Custom Cursor Elements -->
+    <div class="cursor-dot hidden md:block"></div>
+    <div class="cursor-outline hidden md:block"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 w-full z-50 border-b-4 border-neo-black bg-neo-white px-4 py-3 flex justify-between items-center">
+    <div class="font-display font-black text-xl md:text-2xl tracking-tighter hover:text-neo-purple transition-colors cursor-none">NB.</div>
+        <div class="flex gap-4 md:gap-8 font-bold text-sm md:text-base">
+            <a href="#work" class="hover:underline decoration-4 decoration-neo-blue underline-offset-4">WORK</a>
+            <a href="#skills" class="hover:underline decoration-4 decoration-neo-green underline-offset-4">SKILLS</a>
+            <a href="#projects" class="hover:underline decoration-4 decoration-neo-pink underline-offset-4">BUILD</a>
+            <a href="#contact" class="bg-neo-black text-neo-white px-4 py-1 hover:bg-neo-orange hover:text-black transition-colors border-2 border-transparent hover:border-black">SAY HELLO</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="min-h-screen flex flex-col justify-center items-center relative pt-20 px-4 overflow-hidden">
+        <!-- Decorative Shapes -->
+        <div class="absolute top-1/4 left-10 w-16 h-16 bg-neo-yellow border-4 border-black shadow-hard animate-float hidden md:block"></div>
+        <div class="absolute bottom-1/4 right-10 w-24 h-24 rounded-full bg-neo-blue border-4 border-black shadow-hard animate-float hidden md:block" style="animation-delay: 1s;"></div>
+
+        <div class="text-center relative z-10">
+            <div class="inline-block bg-neo-green border-4 border-black px-4 py-1 font-bold mb-4 shadow-hard-sm rotate-[-2deg] hover:rotate-0 transition-transform">
+                📍 BASED ANYWHERE • OPEN TO REMOTE
+            </div>
+            <h1 class="font-display font-black text-5xl md:text-8xl lg:text-9xl leading-tight tracking-tighter mix-blend-darken">
+                YOUR NAME<br>GOES HERE
+            </h1>
+            <p class="mt-6 text-lg md:text-2xl font-bold bg-neo-black text-neo-white inline-block px-6 py-2 transform rotate-1 shadow-hard hover:rotate-0 transition-transform duration-300">
+                MULTIDISCIPLINARY ENGINEER • PRODUCT PARTNER
+            </p>
+            
+            <div class="mt-12 flex flex-wrap justify-center gap-4">
+                <a href="https://github.com/your-handle" target="_blank" rel="noreferrer" class="border-4 border-black bg-white px-6 py-3 font-bold shadow-hard hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all hover:bg-neo-yellow">
+                    GITHUB
+                </a>
+                <a href="https://linkedin.com/in/your-handle" target="_blank" rel="noreferrer" class="border-4 border-black bg-white px-6 py-3 font-bold shadow-hard hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all hover:bg-neo-blue">
+                    LINKEDIN
+                </a>
+                <div class="border-4 border-black bg-neo-pink px-6 py-3 font-bold shadow-hard">
+                    OPEN FOR CONSULTING & FT
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Marquee Section -->
+    <div class="w-full bg-neo-black text-neo-white border-y-4 border-black overflow-hidden py-4 rotate-[1deg] scale-105 z-20 relative">
+        <div class="whitespace-nowrap animate-marquee font-display font-bold text-2xl md:text-4xl">
+            PLATFORM THINKING • RAPID PROTOTYPING • API DESIGN • MOBILE • CLOUD SYSTEMS • SITE RELIABILITY • HUMAN-CENTERED TECH • STORYTELLING • COMMUNITY • PLATFORM THINKING • RAPID PROTOTYPING • API DESIGN • MOBILE • CLOUD SYSTEMS • SITE RELIABILITY • HUMAN-CENTERED TECH • STORYTELLING • COMMUNITY •
+        </div>
+    </div>
+
+    <!-- Main Content Grid -->
+    <main class="container mx-auto px-4 py-20">
+        
+        <!-- Education & Stats Grid -->
+        <section class="grid grid-cols-1 md:grid-cols-12 gap-8 mb-24 reveal">
+            <!-- Education -->
+            <div class="col-span-1 md:col-span-8 border-4 border-black bg-white p-8 shadow-hard relative">
+                <div class="absolute -top-6 -left-4 bg-neo-purple text-white border-4 border-black px-4 py-1 font-bold rotate-[-3deg]">EDUCATION</div>
+                <h2 class="font-display text-2xl md:text-3xl font-bold mb-2">YOUR SCHOOL / PROGRAM</h2>
+                <p class="text-xl font-bold text-gray-600">Degree or Certification Name</p>
+                <div class="mt-4 flex flex-wrap gap-2">
+                    <span class="bg-gray-200 border-2 border-black px-2 py-1 text-sm">Focus: Primary Discipline</span>
+                    <span class="bg-gray-200 border-2 border-black px-2 py-1 text-sm">Extras: Secondary Track</span>
+                    <span class="bg-neo-yellow border-2 border-black px-2 py-1 text-sm font-bold">Years Active</span>
+                </div>
+            </div>
+
+            <!-- Comp Coding Stats -->
+            <div class="col-span-1 md:col-span-4 border-4 border-black bg-neo-blue p-8 shadow-hard flex flex-col justify-center items-center text-center hover:bg-neo-green transition-colors duration-500">
+                <h3 class="font-display text-xl font-bold mb-4 border-b-4 border-black pb-2">SIGNAL BOOST</h3>
+                <div class="text-5xl font-black font-display mb-2">24</div>
+                <p class="font-bold">Products launched</p>
+                <div class="text-sm mt-1">SaaS • Civic • Mobile</div>
+                <div class="w-full h-1 bg-black my-4"></div>
+                <div class="text-4xl font-black font-display mb-2">120+</div>
+                <p class="font-bold">Community hours mentored</p>
+            </div>
+        </section>
+
+        <!-- Experience Section (Timeline Style) -->
+        <section id="work" class="mb-32">
+            <h2 class="font-display text-5xl md:text-7xl font-black mb-16 text-stroke-black text-transparent text-stroke-2">EXPERIENCE</h2>
+            
+            <div class="relative space-y-12">
+                <!-- Vertical Line -->
+                <div class="absolute left-4 md:left-1/2 h-full w-2 bg-black transform -translate-x-1/2 z-0 hidden md:block"></div>
+
+                <!-- Job 1 -->
+                <div class="relative z-10 flex flex-col md:flex-row items-center reveal">
+                    <div class="md:w-1/2 md:pr-12 md:text-right order-2 md:order-1 mt-4 md:mt-0">
+                        <div class="inline-block bg-neo-orange border-4 border-black px-4 py-2 font-bold shadow-hard-sm mb-2">Jan 2024 – Present</div>
+                        <h3 class="text-2xl font-display font-bold">LEAD PRODUCT ENGINEER</h3>
+                        <h4 class="text-xl font-bold text-gray-600 mb-2">Company Alpha • Remote</h4>
+                        <p class="text-sm md:text-base">
+                            • Shipped a cross-platform operations hub powering 5M+ weekly sessions.<br>
+                            • Instrumented observability pipelines, reducing incident response by 40%.<br>
+                            • Partnered with design/research to turn qualitative insights into roadmap bets.
+                        </p>
+                    </div>
+                    <div class="w-8 h-8 bg-black border-4 border-white rounded-full absolute left-1/2 transform -translate-x-1/2 hidden md:block"></div>
+                    <div class="md:w-1/2 md:pl-12 order-1 md:order-2">
+                        <!-- Icon or decorative element -->
+                        <div class="text-6xl">💼</div>
+                    </div>
+                </div>
+
+                <!-- Job 2 -->
+                <div class="relative z-10 flex flex-col md:flex-row items-center reveal">
+                    <div class="md:w-1/2 md:pr-12 md:text-right order-2 md:order-1 hidden md:block">
+                        <div class="text-6xl">📦</div>
+                    </div>
+                    <div class="w-8 h-8 bg-neo-yellow border-4 border-black rounded-full absolute left-1/2 transform -translate-x-1/2 hidden md:block"></div>
+                    <div class="md:w-1/2 md:pl-12 order-1 md:order-2 mt-4 md:mt-0">
+                        <div class="inline-block bg-white border-4 border-black px-4 py-2 font-bold shadow-hard-sm mb-2">May 2023 – Dec 2023</div>
+                        <h3 class="text-2xl font-display font-bold">PRODUCT ENGINEER</h3>
+                        <h4 class="text-xl font-bold text-gray-600 mb-2">Studio Beta • Hybrid</h4>
+                        <p class="text-sm md:text-base">
+                            • Launched a client insights dashboard with experimentation toggles & RBAC.<br>
+                            • Codified alerting playbooks, trimming noisy notifications by 60%.<br>
+                            • Mentored junior devs on component-driven systems and accessibility.
+                        </p>
+                    </div>
+                </div>
+
+                 <!-- Job 3 -->
+                 <div class="relative z-10 flex flex-col md:flex-row items-center reveal">
+                    <div class="md:w-1/2 md:pr-12 md:text-right order-2 md:order-1 mt-4 md:mt-0">
+                        <div class="inline-block bg-neo-blue border-4 border-black px-4 py-2 font-bold shadow-hard-sm mb-2">Aug 2022 – Apr 2023</div>
+                        <h3 class="text-2xl font-display font-bold">SYSTEMS CONSULTANT</h3>
+                        <h4 class="text-xl font-bold text-gray-600 mb-2">Freelance Collective • Global</h4>
+                        <p class="text-sm md:text-base">
+                            • Architected billing/auth/audit tooling for high-growth startups.<br>
+                            • Facilitated API governance workshops for cross-functional squads.<br>
+                            • Built reusable XAML & web component kits for multi-platform parity.
+                        </p>
+                    </div>
+                    <div class="w-8 h-8 bg-white border-4 border-black rounded-full absolute left-1/2 transform -translate-x-1/2 hidden md:block"></div>
+                    <div class="md:w-1/2 md:pl-12 order-1 md:order-2">
+                        <div class="text-6xl">🪟</div>
+                    </div>
+                </div>
+
+                <!-- Job 4 -->
+                <div class="relative z-10 flex flex-col md:flex-row items-center reveal">
+                    <div class="md:w-1/2 md:pr-12 md:text-right order-2 md:order-1 hidden md:block">
+                         <div class="text-6xl">☁️</div>
+                    </div>
+                    <div class="w-8 h-8 bg-neo-green border-4 border-black rounded-full absolute left-1/2 transform -translate-x-1/2 hidden md:block"></div>
+                    <div class="md:w-1/2 md:pl-12 order-1 md:order-2 mt-4 md:mt-0">
+                        <div class="inline-block bg-white border-4 border-black px-4 py-2 font-bold shadow-hard-sm mb-2">Jan 2022 – Jul 2022</div>
+                        <h3 class="text-2xl font-display font-bold">CIVIC TECH FELLOW</h3>
+                        <h4 class="text-xl font-bold text-gray-600 mb-2">Civic Lab • On-site</h4>
+                        <p class="text-sm md:text-base">
+                            • Containerized open-data infrastructure for rapid volunteer deployments.<br>
+                            • Rolled out Prometheus + Grafana dashboards for public transparency.<br>
+                            • Drove downtime down 75% with proactive automation workflows.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Grid (Chaotic) -->
+        <section id="skills" class="mb-32 reveal">
+            <div class="bg-neo-black p-8 md:p-12 transform rotate-1 border-4 border-black shadow-hard">
+                <h2 class="font-display text-4xl md:text-6xl font-black text-neo-white mb-8">THE ARSENAL</h2>
+                <div class="flex flex-wrap gap-3">
+                    <!-- Script to generate random colors for skills would be nice, but hardcoded for neobrutalist control -->
+                    <span class="skill-badge bg-neo-yellow">C++</span>
+                    <span class="skill-badge bg-neo-pink">Rust</span>
+                    <span class="skill-badge bg-neo-blue">GoLang</span>
+                    <span class="skill-badge bg-neo-green">Kotlin</span>
+                    <span class="skill-badge bg-white">Python</span>
+                    <span class="skill-badge bg-neo-purple text-white">Assembly</span>
+                    <span class="skill-badge bg-neo-orange">SQL</span>
+                    <span class="skill-badge bg-neo-yellow">Bash</span>
+                    <span class="skill-badge bg-neo-blue">Android Studio</span>
+                    <span class="skill-badge bg-white">WinUI</span>
+                    <span class="skill-badge bg-neo-green">UWP</span>
+                    <span class="skill-badge bg-neo-pink">Cryptography</span>
+                    <span class="skill-badge bg-neo-purple text-white">Reverse Eng.</span>
+                    <span class="skill-badge bg-neo-orange">Docker</span>
+                    <span class="skill-badge bg-white">AWS</span>
+                    <span class="skill-badge bg-neo-yellow">Jetpack Compose</span>
+                    <span class="skill-badge bg-neo-blue">Grafana</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="mb-32">
+            <h2 class="font-display text-5xl md:text-7xl font-black mb-12 text-right">PROJECTS</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Project 1 -->
+                <div class="group relative border-4 border-black bg-white p-0 shadow-hard hover:shadow-none hover:translate-x-[8px] hover:translate-y-[8px] transition-all duration-200 reveal">
+                    <div class="bg-neo-pink border-b-4 border-black p-4 flex justify-between items-center">
+                        <span class="font-bold text-xl">SYSTEM</span>
+                        <span class="bg-black text-white px-2 text-xs">Design Ops</span>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="font-display text-2xl font-bold mb-4">Atlas Design Platform</h3>
+                        <p class="mb-4 text-sm">Unified marketing + product surfaces with a component library that let 30 squads ship consistent UI in weeks instead of months.</p>
+                        <div class="flex gap-2 mt-4">
+                            <span class="bg-gray-200 border-2 border-black px-2 text-xs font-bold">React</span>
+                            <span class="bg-gray-200 border-2 border-black px-2 text-xs font-bold">Figma</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="group relative border-4 border-black bg-neo-yellow p-0 shadow-hard hover:shadow-none hover:translate-x-[8px] hover:translate-y-[8px] transition-all duration-200 reveal">
+                    <div class="bg-black text-white border-b-4 border-black p-4 flex justify-between items-center">
+                        <span class="font-bold text-xl">MOBILE APP</span>
+                        <span class="bg-neo-green text-black border border-white px-2 text-xs">Kotlin</span>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="font-display text-2xl font-bold mb-4">Orbital Companion</h3>
+                        <p class="mb-4 text-sm">Habit + journaling companion blending offline-first sync with on-device AI insights; sustained 12-week retention above industry benchmarks.</p>
+                        <div class="flex gap-2 mt-4">
+                            <span class="bg-white border-2 border-black px-2 text-xs font-bold">Jetpack Compose</span>
+                            <span class="bg-white border-2 border-black px-2 text-xs font-bold">AI Toolkit</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Volunteer Section -->
+        <section class="mb-20 reveal">
+             <div class="border-4 border-black bg-neo-green p-8 relative overflow-hidden">
+                <!-- Background Pattern -->
+                <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(black 1px, transparent 1px); background-size: 20px 20px;"></div>
+                
+                <div class="relative z-10">
+                    <h2 class="font-display text-3xl md:text-5xl font-black mb-6 border-b-4 border-black inline-block">COMMUNITY</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-4">
+                        <div>
+                            <h3 class="text-xl font-black uppercase">Open Source Fridays</h3>
+                            <p class="italic font-bold">Core Member | Education</p>
+                            <ul class="list-disc list-inside mt-2">
+                                <li>Onboarded new contributors and co-authored inclusive reviewer guides.</li>
+                                <li>Hosted weekly pairing sessions covering tooling, testing, and documentation.</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-black uppercase">Neighborhood Lab</h3>
+                            <p class="italic font-bold">Community & Civic Tech</p>
+                            <ul class="list-disc list-inside mt-2">
+                                <li>Organized zero-waste cleanups, blood drives, and mutual-aid logistics.</li>
+                                <li>Built small apps that helped volunteers coordinate real-time needs.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+             </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-neo-black text-neo-white border-t-4 border-black py-20 px-4 text-center relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-full opacity-20 pointer-events-none">
+            <div class="text-[20vw] leading-none font-display font-black text-white opacity-10 absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">HIRE ME</div>
+        </div>
+        
+        <div class="relative z-10">
+            <h2 class="font-display text-4xl md:text-6xl font-bold mb-8">LET'S CONNECT</h2>
+            <p class="text-xl mb-12 font-mono">Ready to build something bold together?</p>
+            
+            <a href="mailto:hello@youremail.com" class="inline-block bg-neo-pink text-black border-4 border-white text-xl md:text-3xl font-bold px-8 py-4 shadow-[8px_8px_0px_0px_white] hover:translate-x-2 hover:translate-y-2 hover:shadow-none transition-all mb-8">
+                hello@youremail.com
+            </a>
+
+            <div class="flex justify-center gap-8 text-lg font-bold">
+                <a href="https://linkedin.com/in/your-handle" target="_blank" rel="noreferrer" class="hover:text-neo-blue underline decoration-2 underline-offset-4">LINKEDIN</a>
+                <a href="https://github.com/your-handle" target="_blank" rel="noreferrer" class="hover:text-neo-green underline decoration-2 underline-offset-4">GITHUB</a>
+                <span class="text-neo-yellow">📞 +1 (555) 123-4567</span>
+            </div>
+            
+            <div class="mt-20 text-sm text-gray-500">
+                &copy; 2025 YOUR NAME OR STUDIO. ALL RIGHTS RESERVED.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Tailwind helper class
+        const skillBadges = document.querySelectorAll('.skill-badge');
+        skillBadges.forEach(badge => {
+            badge.className += ' border-2 border-black px-4 py-2 text-lg font-bold shadow-hard-sm hover:scale-110 transition-transform cursor-default select-none';
+        });
+
+        // Custom Cursor Logic
+        const cursorDot = document.querySelector('.cursor-dot');
+        const cursorOutline = document.querySelector('.cursor-outline');
+
+        window.addEventListener('mousemove', (e) => {
+            const posX = e.clientX;
+            const posY = e.clientY;
+
+            // Dot follows instantly
+            cursorDot.style.left = `${posX}px`;
+            cursorDot.style.top = `${posY}px`;
+
+            // Outline follows with delay (animation handled by CSS transition, we just set position)
+            cursorOutline.animate({
+                left: `${posX}px`,
+                top: `${posY}px`
+            }, { duration: 500, fill: "forwards" });
+        });
+
+        // Hover effects for cursor
+        const clickables = document.querySelectorAll('a, button, .skill-badge');
+        clickables.forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                cursorOutline.style.width = '60px';
+                cursorOutline.style.height = '60px';
+                cursorOutline.style.backgroundColor = 'rgba(0, 255, 65, 0.2)';
+                cursorOutline.style.borderColor = 'transparent';
+            });
+            el.addEventListener('mouseleave', () => {
+                cursorOutline.style.width = '40px';
+                cursorOutline.style.height = '40px';
+                cursorOutline.style.backgroundColor = 'transparent';
+                cursorOutline.style.borderColor = 'black';
+            });
+        });
+
+        // Scroll Reveal Logic
+        const revealElements = document.querySelectorAll('.reveal');
+        
+        const revealOnScroll = () => {
+            const windowHeight = window.innerHeight;
+            const elementVisible = 100;
+
+            revealElements.forEach((reveal) => {
+                const elementTop = reveal.getBoundingClientRect().top;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveal.classList.add('active');
+                }
+            });
+        };
+
+        window.addEventListener('scroll', revealOnScroll);
+        // Trigger once on load
+        revealOnScroll();
+
+    </script>
+</body>
+</html>
