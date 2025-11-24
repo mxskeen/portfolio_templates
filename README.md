@@ -7,7 +7,7 @@ A single-page portfolio starter built with Tailwind's CDN, GSAP, and Lenis. The 
 - Animated marquee, reveal-on-scroll cards, and smooth scrolling via Lenis + GSAP
 - Custom cursor treatment and tactile neo-brutalist card shadows
 - Fully responsive grid that works great on mobile and desktop
-- Two flavors: `folio-site (3).html` (Lenis + GSAP heavy) and `portfolio_template2.html` (timeline layout)
+- Two flavors: `portfolio_template1.html` (Lenis + GSAP heavy) and `portfolio_template2.html` (timeline layout)
 
 ## Customize It
 1. Open either `portfolio_template1.html` or `portfolio_template2.html` and replace the ALL CAPS placeholders (name, email, stats, etc.).
